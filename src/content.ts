@@ -188,7 +188,7 @@ export const projects: Project[] = [
     tags: [`React`, `TypeScript`, `Vite`, `sql.js`, `Python`],
     demo: `https://aprueba-dbd-nine.vercel.app`,
     extra: {
-      label: `HugoNienhausen/Aprueba-DBD (upstream)`,
+      label: `Original`,
       href: `https://github.com/HugoNienhausen/Aprueba-DBD`,
     },
   },

@@ -230,7 +230,13 @@ export default function App() {
                         </a>
                       )}
                       {p.extra && (
-                        <a href={p.extra.href} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-primary">
+                        <a
+                          href={p.extra.href}
+                          aria-label={`${p.extra.label}: ${p.name}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex items-center gap-1 hover:text-primary"
+                        >
                           <S>{p.extra.label}</S> <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       )}
