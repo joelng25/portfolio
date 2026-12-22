@@ -66,7 +66,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground transition-colors duration-300">
-      <a href="#main-content" className="skip-link">{d.skipToContent}</a>
+      <a href="#main-content" className="skip-link">
+        {d.skipToContent}
+      </a>
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs uppercase tracking-widest">
         <span>Joel Novio Garcia</span>
         <div className="flex items-center gap-4">
@@ -207,7 +209,13 @@ export default function App() {
                         <S>{d.code}</S> <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                       {p.demo && (
-                        <a href={p.demo} aria-label={`${d.demo}: ${p.name}`} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-primary hover:underline">
+                        <a
+                          href={p.demo}
+                          aria-label={`${d.demo}: ${p.name}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex items-center gap-1 text-primary hover:underline"
+                        >
                           <S>{d.demo}</S> <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       )}
@@ -246,7 +254,9 @@ export default function App() {
           <div>
             <span className="block">BCN</span>
             <span className="mt-1 block tabular-nums">
-              {now ? `${now.toLocaleDateString(lang, { weekday: 'long', timeZone: 'Europe/Madrid' })} ${now.toLocaleTimeString(lang, { hour12: false, timeZone: 'Europe/Madrid' })}` : '—'}
+              {now
+                ? `${now.toLocaleDateString(lang, { weekday: 'long', timeZone: 'Europe/Madrid' })} ${now.toLocaleTimeString(lang, { hour12: false, timeZone: 'Europe/Madrid' })}`
+                : '—'}
             </span>
           </div>
           <div>
