@@ -6,7 +6,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)](https://portfolio-joelng25s-projects.vercel.app)
 
-Personal portfolio. I'm a Computer Engineering student at UPC in Barcelona. I build tools, browser extensions and full-stack apps with C++, Python and the web.
+Personal portfolio. I'm a fourth-year Computer Engineering student at FIB–UPC, specialising in Software Engineering. I contribute to Material UI and WinUtil and have published a Chrome extension. I'm seeking a technical internship (20–25 hours/week) in Barcelona or Badalona, and am open to different technical roles.
 
 **Live site:** https://portfolio-joelng25s-projects.vercel.app
 
@@ -24,10 +24,10 @@ Personal portfolio. I'm a Computer Engineering student at UPC in Barcelona. I bu
 - Three languages: English, Catalan and Spanish (saved in `localStorage`)
 - Dark theme by default, with a light theme toggle
 - Optional click sounds (Web Audio), with a toggle
-- Animated ASCII name and text scramble effects on hover (disabled with `prefers-reduced-motion`)
+- Animated ASCII name and text scramble effects on hover (disabled with `prefers-reduced-motion`); static footer artwork
 - CV download in the selected language
 - Live Barcelona clock in the footer
-- Contact form that opens the visitor's mail client with the message filled in
+- Contact form that opens the visitor's mail client with the message filled in, preserving the draft; the visitor sends it from their mail app
 - Responsive design from mobile to wide desktop
 
 ## Projects shown
@@ -77,22 +77,27 @@ Personal portfolio. I'm a Computer Engineering student at UPC in Barcelona. I bu
 
 ## Run locally
 
-Requires Node.js 20.19+ and npm.
+Use Node.js 22.13+ in the Node 22 release line, matching CI, and npm. The lint dependencies also support Node 20.19+ or Node 24+.
 
 ```bash
 git clone https://github.com/joelng25/portfolio.git
 cd portfolio
-npm install
+npm ci
 npm run dev
 ```
 
-| Command           | Description                                                 |
-| ----------------- | ----------------------------------------------------------- |
-| `npm run dev`     | Start the dev server at http://localhost:5173               |
-| `npm run build`   | Type-check (`tsc -b`) and build for production into `dist/` |
-| `npm run preview` | Serve the production build locally                          |
+| Command                | Description                                                               |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `npm run dev`          | Start the dev server at http://localhost:5173                             |
+| `npm run build`        | Type-check (`tsc -b`) and build for production into `dist/`               |
+| `npm run preview`      | Serve the production build locally                                        |
+| `npm run lint`         | Check TypeScript and React Hooks with ESLint                              |
+| `npm run format:check` | Check formatting with Prettier                                            |
+| `npm test`             | Run content and optional-storage regression tests with Node's test runner |
 
 All texts and project data live in `src/content.ts`.
+
+See [AUDIT.md](AUDIT.md) for the review, proposed project selection, verified results and remaining information to confirm. Local review artifacts and exported commits are kept in the ignored `outputs/` directory.
 
 ## Deploy
 
