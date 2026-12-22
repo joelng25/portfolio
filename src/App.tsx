@@ -5,6 +5,7 @@ import { ArrowUpRight, Download, Github, Linkedin, Moon, Sun, Volume2, VolumeX }
 import { ScrambleText as S } from './components/ScrambleText'
 import { copy, GITHUB, LANGS, LINKEDIN, projects, stack, type Lang } from './content'
 import { playClick, setSoundEnabled } from './sound'
+import { readPreference, writePreference } from './preferences'
 
 type Theme = 'dark' | 'light'
 
@@ -21,12 +22,12 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const stored = localStorage.getItem('lang') as Lang | null
+    const stored = readPreference('lang') as Lang | null
     if (stored && LANGS.includes(stored)) setLang(stored)
-    const t: Theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
+    const t: Theme = readPreference('theme') === 'light' ? 'light' : 'dark'
     setTheme(t)
     document.documentElement.dataset.theme = t
-    const s = localStorage.getItem('sound') !== 'off'
+    const s = readPreference('sound') !== 'off'
     setSound(s)
     setSoundEnabled(s)
   }, [])
@@ -46,25 +47,26 @@ export default function App() {
 
   const chooseLang = (l: Lang) => {
     setLang(l)
-    localStorage.setItem('lang', l)
+    writePreference('lang', l)
   }
   const toggleTheme = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
     setTheme(next)
-    localStorage.setItem('theme', next)
+    writePreference('theme', next)
     document.documentElement.dataset.theme = next
   }
   const toggleSound = () => {
     const next = !sound
     setSound(next)
     setSoundEnabled(next)
-    localStorage.setItem('sound', next ? 'on' : 'off')
+    writePreference('sound', next ? 'on' : 'off')
   }
 
   const d = copy[lang]
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground transition-colors duration-300">
+      <a href="#main-content" className="skip-link">{d.skipToContent}</a>
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs uppercase tracking-widest">
         <span>Joel Novio Garcia</span>
         <div className="flex items-center gap-4">
@@ -85,10 +87,12 @@ export default function App() {
               {sound ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
             </button>
           </div>
-          <div className="flex" role="group" aria-label="Language">
+          <div className="flex" role="group" aria-label={d.language}>
             {LANGS.map((l) => (
               <button
                 key={l}
+                lang={l}
+                aria-label={`${l.toUpperCase()} — ${{ en: 'English', ca: 'Català', es: 'Español' }[l]}`}
                 onClick={() => chooseLang(l)}
                 aria-pressed={lang === l}
                 className={`px-1.5 py-1 uppercase ${lang === l ? 'text-primary underline underline-offset-4' : 'text-muted-foreground hover:text-primary'}`}
@@ -124,7 +128,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-6">
+      <main id="main-content" tabIndex={-1} className="mx-auto max-w-6xl px-6">
         <section className="flex min-h-[88vh] flex-col justify-between gap-16 border-b border-border py-10 md:py-14">
           <p className="max-w-4xl font-sans text-3xl font-black leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">{d.statement}</p>
           <div className="grid gap-10 text-xs uppercase tracking-widest md:grid-cols-3">
@@ -197,12 +201,13 @@ export default function App() {
                         href={`${GITHUB}/${p.repo}`}
                         target="_blank"
                         rel="noreferrer"
+                        aria-label={`${d.code}: ${p.name}`}
                         className="flex items-center gap-1 hover:text-primary"
                       >
                         <S>{d.code}</S> <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                       {p.demo && (
-                        <a href={p.demo} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-primary hover:underline">
+                        <a href={p.demo} aria-label={`${d.demo}: ${p.name}`} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-primary hover:underline">
                           <S>{d.demo}</S> <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       )}
@@ -231,7 +236,7 @@ export default function App() {
           </div>
         </section>
 
-        <div id="contact" className="scroll-mt-8">
+        <div className="scroll-mt-8">
           <Contact lang={lang} />
         </div>
       </main>
@@ -241,7 +246,7 @@ export default function App() {
           <div>
             <span className="block">BCN</span>
             <span className="mt-1 block tabular-nums">
-              {now ? `${now.toLocaleDateString(lang, { weekday: 'long' })} ${now.toLocaleTimeString(lang, { hour12: false })}` : '—'}
+              {now ? `${now.toLocaleDateString(lang, { weekday: 'long', timeZone: 'Europe/Madrid' })} ${now.toLocaleTimeString(lang, { hour12: false, timeZone: 'Europe/Madrid' })}` : '—'}
             </span>
           </div>
           <div>

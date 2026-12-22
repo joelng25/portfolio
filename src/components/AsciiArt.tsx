@@ -90,11 +90,20 @@ export function AsciiArt({ name = false }: { name?: boolean }) {
     }
 
     const loop = (time: number) => {
-      if (visible && !document.hidden && (!name || active) && time - lastDraw > 65) {
+      if (time - lastDraw > 65) {
         draw(time)
         lastDraw = time
       }
       raf = requestAnimationFrame(loop)
+    }
+
+    // The decorative footer is static; only animate the name while interacting.
+    const syncAnimation = () => {
+      cancelAnimationFrame(raf)
+      draw(0)
+      if (name && active && visible && !document.hidden && !reduced.matches) {
+        raf = requestAnimationFrame(loop)
+      }
     }
 
     const resize = new ResizeObserver(() => {
@@ -109,6 +118,7 @@ export function AsciiArt({ name = false }: { name?: boolean }) {
     })
     const io = new IntersectionObserver(([entry]) => {
       visible = entry?.isIntersecting ?? false
+      syncAnimation()
     })
     resize.observe(wrap)
     io.observe(wrap)
@@ -120,10 +130,14 @@ export function AsciiArt({ name = false }: { name?: boolean }) {
       }
     })
     draw(0)
-    raf = requestAnimationFrame(loop)
+    syncAnimation()
+    reduced.addEventListener('change', syncAnimation)
+    document.addEventListener('visibilitychange', syncAnimation)
     return () => {
       disposed = true
       cancelAnimationFrame(raf)
+      reduced.removeEventListener('change', syncAnimation)
+      document.removeEventListener('visibilitychange', syncAnimation)
       resize.disconnect()
       io.disconnect()
     }

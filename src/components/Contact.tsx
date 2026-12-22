@@ -9,9 +9,9 @@ const labels: Record<Lang, Record<'title' | 'name' | 'email' | 'msg' | 'send' | 
     name: 'Name',
     email: 'Email',
     msg: 'Message',
-    send: 'Send',
+    send: 'Open email app',
     sending: 'Sending…',
-    ok: "Thanks! I'll get back to you soon.",
+    ok: 'Send the message from your email app. If it did not open, use the email link above.',
     err: "Couldn't send it. Try again.",
   },
   ca: {
@@ -19,9 +19,9 @@ const labels: Record<Lang, Record<'title' | 'name' | 'email' | 'msg' | 'send' | 
     name: 'Nom',
     email: 'Correu',
     msg: 'Missatge',
-    send: 'Envia',
+    send: 'Obre el correu',
     sending: 'Enviant…',
-    ok: 'Gràcies! Et respondré aviat.',
+    ok: 'Envia el missatge des del teu gestor de correu. Si no s’ha obert, utilitza l’enllaç de correu de sobre.',
     err: "No s'ha pogut enviar. Torna-ho a provar.",
   },
   es: {
@@ -29,9 +29,9 @@ const labels: Record<Lang, Record<'title' | 'name' | 'email' | 'msg' | 'send' | 
     name: 'Nombre',
     email: 'Correo',
     msg: 'Mensaje',
-    send: 'Enviar',
+    send: 'Abrir correo',
     sending: 'Enviando…',
-    ok: '¡Gracias! Te responderé pronto.',
+    ok: 'Envía el mensaje desde tu aplicación de correo. Si no se ha abierto, utiliza el enlace de correo de arriba.',
     err: 'No se pudo enviar. Inténtalo de nuevo.',
   },
 }
@@ -62,25 +62,28 @@ export function Contact({ lang }: { lang: Lang }) {
       setStatus('err')
       return
     }
-    form.reset()
     setStatus('ok')
   }
 
   return (
     <section className="pt-20 pb-28" id="contact">
-      <h2 className="mb-8 font-sans text-sm text-accent">$ cat {t.title}</h2>
+      <h2 className="mb-8 font-sans text-sm text-primary">$ cat {t.title}</h2>
+      <a className="mb-6 inline-block break-all underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       <form onSubmit={onSubmit} className="grid max-w-xl gap-4">
-        <input name="name" required maxLength={100} placeholder={t.name} aria-label={t.name} className={field} />
-        <input name="email" type="email" required maxLength={255} placeholder={t.email} aria-label={t.email} className={field} />
-        <textarea name="message" required maxLength={2000} rows={5} placeholder={t.msg} aria-label={t.msg} className={field} />
+        <label htmlFor="contact-name">{t.name}</label>
+        <input id="contact-name" name="name" autoComplete="name" required maxLength={100} placeholder={t.name} aria-label={t.name} className={field} />
+        <label htmlFor="contact-email">{t.email}</label>
+        <input id="contact-email" name="email" autoComplete="email" type="email" required maxLength={255} placeholder={t.email} aria-label={t.email} className={field} />
+        <label htmlFor="contact-message">{t.msg}</label>
+        <textarea id="contact-message" name="message" required maxLength={2000} rows={5} placeholder={t.msg} aria-label={t.msg} className={field} />
         <button
           disabled={status === 'sending'}
           className="w-fit rounded-sm bg-[oklch(52%_0.19_25)] px-5 py-2 font-sans text-sm text-primary-foreground disabled:opacity-60"
         >
           {status === 'sending' ? t.sending : t.send}
         </button>
-        {status === 'ok' && <p className="font-sans text-sm text-primary">{t.ok}</p>}
-        {status === 'err' && <p className="font-sans text-sm text-destructive">{t.err}</p>}
+        {status === 'ok' && <p role="status" className="font-sans text-sm text-primary">{t.ok}</p>}
+        {status === 'err' && <p role="alert" className="font-sans text-sm text-destructive">{t.err}</p>}
       </form>
     </section>
   )

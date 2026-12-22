@@ -159,6 +159,9 @@
 .scramble-text {
   display: inline;
 }
+.scramble-word {
+  white-space: nowrap;
+}
 .scramble-character {
   white-space: pre;
   display: inline-grid;
@@ -179,7 +182,27 @@
   :after {
     scroll-behavior: auto !important;
     transition-duration: 0s !important;
+    animation: none !important;
   }
+}
+
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 50;
+  padding: 0.75rem;
+  background: var(--background);
+  color: var(--foreground);
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* Bolder typography: one weight step above the original design. */

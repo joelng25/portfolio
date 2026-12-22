@@ -57,13 +57,21 @@ export function ScrambleText({ children }: { children: string }) {
   }, [children])
 
   const glyphs = Array.from(shown)
+  let offset = 0
   return (
     <span ref={ref} className="scramble-text">
       <span className="sr-only">{children}</span>
-      {Array.from(children, (ch, i) => (
-        <span key={i} className="scramble-character" aria-hidden="true">
-          <span className="scramble-original">{ch}</span>
-          <span className="scramble-glyph">{glyphs[i] ?? ch}</span>
+      {children.split(/(\s+)/).map((part, word) => (
+        <span key={word} className={/\s/.test(part) ? undefined : 'scramble-word'} aria-hidden="true">
+          {Array.from(part, (ch) => {
+            const i = offset++
+            return (
+              <span key={i} className="scramble-character">
+                <span className="scramble-original">{ch}</span>
+                <span className="scramble-glyph">{glyphs[i] ?? ch}</span>
+              </span>
+            )
+          })}
         </span>
       ))}
     </span>

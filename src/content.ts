@@ -5,6 +5,8 @@ export const GITHUB = 'https://github.com/joelng25'
 export const LINKEDIN = 'https://www.linkedin.com/in/joel-novio'
 
 export type Copy = Record<
+  | 'skipToContent'
+  | 'language'
   | 'cv'
   | 'statement'
   | 'findOutMore'
@@ -38,8 +40,10 @@ export type Project = {
 
 export const copy: Record<Lang, Copy> = {
   en: {
+    skipToContent: `Skip to content`,
+    language: `Language`,
     cv: `Download CV`,
-    statement: `Computer engineering student from Barcelona. I build tools, browser extensions and full-stack apps with C++, Python and the web.`,
+    statement: `Fourth-year Computer Engineering student at FIB–UPC, specialising in Software Engineering. Seeking a technical internship: 20–25 hours/week in Barcelona or Badalona.`,
     findOutMore: `Find out more`,
     getInTouch: `Get in touch`,
     bio: `Computer Engineering student at UPC, Barcelona. I design and build tools with C++, Python and the web.`,
@@ -52,14 +56,16 @@ export const copy: Record<Lang, Copy> = {
     light: `light`,
     dark: `dark`,
     about: `About`,
-    aboutText: `I'm Joel, a Computer Engineering student at UPC in Barcelona. I like software that does one thing well: small tools, browser extensions and full-stack apps with tests, CI and Docker underneath.`,
+    aboutText: `I'm Joel, a fourth-year Computer Engineering student at FIB–UPC, specialising in Software Engineering. I contribute to Material UI and WinUtil and have published a Chrome extension. My projects include web interfaces, APIs, browser extensions and desktop and command-line tools, using React, TypeScript, C++ and Python. I am open to different technical roles where I can contribute and keep learning.`,
     contact: `Contact`,
-    basedIn: `Barcelona, ES`,
-    role: `Computer Engineering · UPC`,
+    basedIn: `Barcelona / Badalona`,
+    role: `Computer Engineering · FIB–UPC`,
   },
   ca: {
+    skipToContent: `Salta al contingut`,
+    language: `Idioma`,
     cv: `Descarrega el CV`,
-    statement: `Estudiant d'enginyeria informàtica de Barcelona. Construeixo eines, extensions de navegador i aplicacions web amb C++, Python i TypeScript.`,
+    statement: `Estudiant de 4t d’Enginyeria Informàtica a la FIB–UPC, menció Enginyeria del Software. Busco pràctiques tècniques: 20–25 h/setmana a Barcelona o Badalona.`,
     findOutMore: `Descobreix més`,
     getInTouch: `Contacta'm`,
     bio: `Estudiant d'Enginyeria Informàtica a la UPC, Barcelona. Dissenyo i construeixo eines amb C++, Python i el web.`,
@@ -72,14 +78,16 @@ export const copy: Record<Lang, Copy> = {
     light: `clar`,
     dark: `fosc`,
     about: `Sobre mi`,
-    aboutText: `Sóc en Joel, estudiant d'Enginyeria Informàtica a la UPC de Barcelona. M'agraden els programes que fan una cosa ben feta: petites eines, extensions de navegador i aplicacions full-stack amb tests, CI i Docker a sota.`,
+    aboutText: `Sóc en Joel, estudiant de 4t d’Enginyeria Informàtica a la FIB–UPC, menció Enginyeria del Software. Contribueixo a Material UI i WinUtil i he publicat una extensió de Chrome. Els meus projectes inclouen interfícies web, API, extensions de navegador i eines d’escriptori i terminal amb React, TypeScript, C++ i Python. Estic obert a diferents rols tècnics on pugui aportar i continuar aprenent.`,
     contact: `Contacte`,
-    basedIn: `Barcelona, ES`,
-    role: `Enginyeria Informàtica · UPC`,
+    basedIn: `Barcelona / Badalona`,
+    role: `Enginyeria Informàtica · FIB–UPC`,
   },
   es: {
+    skipToContent: `Saltar al contenido`,
+    language: `Idioma`,
     cv: `Descargar CV`,
-    statement: `Estudiante de ingeniería informática de Barcelona. Construyo herramientas, extensiones de navegador y aplicaciones web con C++, Python y TypeScript.`,
+    statement: `Estudiante de 4.º de Ingeniería Informática en la FIB–UPC, mención Ingeniería del Software. Busco prácticas técnicas: 20–25 h/semana en Barcelona o Badalona.`,
     findOutMore: `Descubre más`,
     getInTouch: `Contáctame`,
     bio: `Estudiante de Ingeniería Informática en la UPC, Barcelona. Diseño y construyo herramientas en C++, Python y la web.`,
@@ -92,10 +100,10 @@ export const copy: Record<Lang, Copy> = {
     light: `claro`,
     dark: `oscuro`,
     about: `Sobre mí`,
-    aboutText: `Soy Joel, estudiante de Ingeniería Informática en la UPC de Barcelona. Me gusta el software que hace una cosa bien: pequeñas herramientas, extensiones de navegador y aplicaciones full-stack con tests, CI y Docker debajo.`,
+    aboutText: `Soy Joel, estudiante de 4.º de Ingeniería Informática en la FIB–UPC, mención Ingeniería del Software. Contribuyo a Material UI y WinUtil y he publicado una extensión de Chrome. Mis proyectos incluyen interfaces web, API, extensiones de navegador y herramientas de escritorio y terminal con React, TypeScript, C++ y Python. Estoy abierto a distintos roles técnicos donde pueda aportar y seguir aprendiendo.`,
     contact: `Contacto`,
-    basedIn: `Barcelona, ES`,
-    role: `Ingeniería Informática · UPC`,
+    basedIn: `Barcelona / Badalona`,
+    role: `Ingeniería Informática · FIB–UPC`,
   },
 }
 
@@ -140,11 +148,15 @@ export const projects: Project[] = [
     repo: `youtube-remaining-time-speed`,
     year: `2025`,
     desc: {
-      en: `Chrome extension that shows a video's total duration adjusted to the playback speed.`,
-      ca: `Extensió de Chrome que mostra la durada total d'un vídeo ajustada a la velocitat de reproducció.`,
-      es: `Extensión de Chrome que muestra la duración total de un vídeo ajustada a la velocidad de reproducción.`,
+      en: `Published Chrome extension that adjusts YouTube's elapsed, total and remaining time to the playback speed.`,
+      ca: `Extensió de Chrome publicada que ajusta el temps transcorregut, total i restant de YouTube a la velocitat de reproducció.`,
+      es: `Extensión de Chrome publicada que ajusta el tiempo transcurrido, total y restante de YouTube a la velocidad de reproducción.`,
     },
     tags: [`JavaScript`, `Chrome Extension`],
+    extra: {
+      label: `Chrome Web Store`,
+      href: `https://chromewebstore.google.com/detail/youtube-remaining-time-sp/aeiiffihjecajlabfllkkoenldfnamha`,
+    },
   },
   {
     name: `Task Tracker CLI`,
