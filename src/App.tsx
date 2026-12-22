@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AsciiArt } from './components/AsciiArt'
 import { Contact } from './components/Contact'
+import { OpenSource } from './components/OpenSource'
 import { ArrowUpRight, Download, Github, Linkedin, Moon, Sun, Volume2, VolumeX } from './components/icons'
 import { ScrambleText as S } from './components/ScrambleText'
 import { copy, GITHUB, LANGS, LINKEDIN, projects, stack, type Lang } from './content'
@@ -136,6 +137,11 @@ export default function App() {
           <div className="grid gap-10 text-xs uppercase tracking-widest md:grid-cols-3">
             <span className="text-muted-foreground">{d.findOutMore}</span>
             <ul className="space-y-1.5">
+              <li>
+                <a href="#open-source" className="transition-colors hover:text-primary">
+                  {d.openSource}
+                </a>
+              </li>
               {projects.slice(0, 6).map((p) => (
                 <li key={p.repo}>
                   <a href={`${GITHUB}/${p.repo}`} target="_blank" rel="noreferrer" className="transition-colors hover:text-primary">
@@ -231,6 +237,8 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <OpenSource lang={lang} />
 
         <section className="grid gap-8 border-t border-border py-16 md:grid-cols-12 md:py-24">
           <h2 className="text-xs uppercase tracking-widest text-muted-foreground md:col-span-2">{d.about}</h2>

@@ -7,6 +7,9 @@ export const LINKEDIN = 'https://www.linkedin.com/in/joel-novio'
 export type Copy = Record<
   | 'skipToContent'
   | 'language'
+  | 'openSource'
+  | 'prStatus'
+  | 'verifiedOn'
   | 'cv'
   | 'statement'
   | 'findOutMore'
@@ -42,6 +45,9 @@ export const copy: Record<Lang, Copy> = {
   en: {
     skipToContent: `Skip to content`,
     language: `Language`,
+    openSource: `Open source`,
+    prStatus: `PR status`,
+    verifiedOn: `Status verified on`,
     cv: `Download CV`,
     statement: `Fourth-year Computer Engineering student at FIB–UPC, specialising in Software Engineering. Seeking a technical internship: 20–25 hours/week in Barcelona or Badalona.`,
     findOutMore: `Find out more`,
@@ -64,6 +70,9 @@ export const copy: Record<Lang, Copy> = {
   ca: {
     skipToContent: `Salta al contingut`,
     language: `Idioma`,
+    openSource: `Open source`,
+    prStatus: `Estat de la PR`,
+    verifiedOn: `Estat verificat el`,
     cv: `Descarrega el CV`,
     statement: `Estudiant de 4t d’Enginyeria Informàtica a la FIB–UPC, menció Enginyeria del Software. Busco pràctiques tècniques: 20–25 h/setmana a Barcelona o Badalona.`,
     findOutMore: `Descobreix més`,
@@ -86,6 +95,9 @@ export const copy: Record<Lang, Copy> = {
   es: {
     skipToContent: `Saltar al contenido`,
     language: `Idioma`,
+    openSource: `Open source`,
+    prStatus: `Estado de la PR`,
+    verifiedOn: `Estado verificado el`,
     cv: `Descargar CV`,
     statement: `Estudiante de 4.º de Ingeniería Informática en la FIB–UPC, mención Ingeniería del Software. Busco prácticas técnicas: 20–25 h/semana en Barcelona o Badalona.`,
     findOutMore: `Descubre más`,
