@@ -185,10 +185,7 @@ export default function App() {
             {projects.map((p, i) => (
               <article key={p.repo} className="group border-t border-border py-10 transition-colors last:border-b hover:bg-card md:py-12">
                 <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-                  <div className="text-xs text-muted-foreground md:col-span-2">
-                    J{String(i + 1).padStart(3, '0')}
-                    <span className="mt-1 block">{p.year}</span>
-                  </div>
+                  <div className="text-xs text-muted-foreground md:col-span-2">J{String(i + 1).padStart(3, '0')}</div>
                   <div className="md:col-span-6">
                     <h3 className="font-sans text-3xl font-semibold leading-tight transition-colors group-hover:text-primary md:text-4xl">
                       <S>{p.name}</S>

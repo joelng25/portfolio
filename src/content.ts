@@ -34,7 +34,6 @@ export type Copy = Record<
 export type Project = {
   name: string
   repo: string
-  year: string
   desc: Record<Lang, string>
   tags: string[]
   demo?: string
@@ -123,23 +122,21 @@ export const projects: Project[] = [
   {
     name: `Pulso Ciudadano`,
     repo: `pulso-ciudadano`,
-    year: `2026`,
     desc: {
-      en: `Live electoral opinion poll where visitors vote for a candidate and see updated results.`,
-      ca: `Sondeig d'opinió electoral en directe on els visitants voten una candidatura i veuen els resultats actualitzats.`,
-      es: `Sondeo de opinión electoral en directo donde los visitantes votan una candidatura y ven los resultados actualizados.`,
+      en: `Explore an independent electoral opinion poll through public aggregate results and a map. Voting requires a verified account; this is not an official election.`,
+      ca: `Consulta un sondeig electoral independent amb resultats agregats públics i un mapa. Per votar cal un compte verificat; no és una elecció oficial.`,
+      es: `Consulta un sondeo electoral independiente con resultados agregados públicos y un mapa. Para votar hace falta una cuenta verificada; no es una elección oficial.`,
     },
-    tags: [`React`, `TypeScript`, `Vercel`],
+    tags: [`React`, `JavaScript`, `Supabase`, `PostgreSQL`, `Vercel`],
     demo: `https://pulso-ciudadano-green.vercel.app`,
   },
   {
     name: `Task Tracker`,
     repo: `Task-Tracker`,
-    year: `2026`,
     desc: {
-      en: `Full-stack task manager: C++ REST API and React + Vite frontend. Docker, CI and deployed on Render.`,
-      ca: `Gestor de tasques full-stack: API REST en C++ i frontend en React + Vite. Docker, CI i desplegat a Render.`,
-      es: `Gestor de tareas full-stack: API REST en C++ y frontend en React + Vite. Docker, CI y desplegado en Render.`,
+      en: `Organise tasks and filter them by status on a React board backed by a C++ REST API. Includes JSON persistence, tests, Docker and CI.`,
+      ca: `Organitza tasques i filtra-les per estat en un tauler React amb API REST en C++. Inclou persistència JSON, tests, Docker i CI.`,
+      es: `Organiza tareas y fíltralas por estado en un tablero React con API REST en C++. Incluye persistencia JSON, tests, Docker y CI.`,
     },
     tags: [`C++`, `React`, `TypeScript`, `Docker`],
     demo: `https://task-tracker-web-4uqz.onrender.com`,
@@ -147,22 +144,20 @@ export const projects: Project[] = [
   {
     name: `Lingua Check`,
     repo: `lingua-check`,
-    year: `2026`,
     desc: {
-      en: `Chrome extension for real-time spelling and grammar checking on websites, powered by the LanguageTool API.`,
-      ca: `Extensió de Chrome per revisar l'ortografia i la gramàtica en temps real als webs amb l'API de LanguageTool.`,
-      es: `Extensión de Chrome para revisar ortografía y gramática en tiempo real en páginas web con la API de LanguageTool.`,
+      en: `Find spelling and grammar errors while typing on websites, with inline suggestions from the LanguageTool API and per-site controls.`,
+      ca: `Detecta errors d'ortografia i gramàtica mentre escrius als webs, amb suggeriments de l'API de LanguageTool i controls per lloc web.`,
+      es: `Detecta errores de ortografía y gramática mientras escribes en la web, con sugerencias de la API de LanguageTool y controles por sitio.`,
     },
     tags: [`TypeScript`, `Chrome Extension`, `LanguageTool`],
   },
   {
-    name: `YouTube Remaining Time`,
+    name: `YouTube Remaining Time (Speed)`,
     repo: `youtube-remaining-time-speed`,
-    year: `2025`,
     desc: {
-      en: `Published Chrome extension that adjusts YouTube's elapsed, total and remaining time to the playback speed.`,
-      ca: `Extensió de Chrome publicada que ajusta el temps transcorregut, total i restant de YouTube a la velocitat de reproducció.`,
-      es: `Extensión de Chrome publicada que ajusta el tiempo transcurrido, total y restante de YouTube a la velocidad de reproducción.`,
+      en: `See how long a YouTube video will take at your playback speed. This published Chrome extension adjusts elapsed, total and remaining time locally.`,
+      ca: `Consulta quant trigaràs a veure un vídeo de YouTube a la velocitat escollida. Aquesta extensió de Chrome publicada ajusta localment el temps transcorregut, total i restant.`,
+      es: `Consulta cuánto tardarás en ver un vídeo de YouTube a la velocidad elegida. Esta extensión de Chrome publicada ajusta localmente el tiempo transcurrido, total y restante.`,
     },
     tags: [`JavaScript`, `Chrome Extension`],
     extra: {
@@ -171,13 +166,27 @@ export const projects: Project[] = [
     },
   },
   {
+    name: `Aprueba-DBD`,
+    repo: `Aprueba-DBD`,
+    desc: {
+      ca: `Repassa Disseny de Bases de Dades amb tests per tema i progrés desat al navegador. Fork de HugoNienhausen amb millores de validació i actualització de preguntes sense perdre l'historial.`,
+      en: `Revise database design with topic quizzes and progress saved in your browser. A fork of HugoNienhausen's app with improved validation and question updates that preserve answer history.`,
+      es: `Repasa Diseño de Bases de Datos con tests por tema y progreso guardado en el navegador. Fork de HugoNienhausen con mejoras de validación y actualización de preguntas sin perder el historial.`,
+    },
+    tags: [`React`, `TypeScript`, `Vite`, `sql.js`, `Python`],
+    demo: `https://aprueba-dbd-nine.vercel.app`,
+    extra: {
+      label: `HugoNienhausen/Aprueba-DBD (upstream)`,
+      href: `https://github.com/HugoNienhausen/Aprueba-DBD`,
+    },
+  },
+  {
     name: `Task Tracker CLI`,
     repo: `Task-Tracker-CLI`,
-    year: `2025`,
     desc: {
-      en: `Terminal task manager with JSON persistence and GoogleTest tests.`,
-      ca: `Gestor de tasques per terminal amb persistència en JSON i tests amb GoogleTest.`,
-      es: `Gestor de tareas desde la terminal con persistencia en JSON y tests con GoogleTest.`,
+      en: `Manage tasks from the terminal: add, edit and filter by status, with JSON persistence and GoogleTest tests.`,
+      ca: `Gestiona tasques des del terminal: afegeix-les, edita-les i filtra-les per estat, amb persistència JSON i tests amb GoogleTest.`,
+      es: `Gestiona tareas desde el terminal: añádelas, edítalas y fíltralas por estado, con persistencia JSON y tests con GoogleTest.`,
     },
     tags: [`C++`, `GoogleTest`, `Make`],
     extra: {
@@ -188,22 +197,20 @@ export const projects: Project[] = [
   {
     name: `Basic Calculator`,
     repo: `basic-calculator`,
-    year: `2025`,
     desc: {
-      en: `Desktop calculator built with Tkinter and a safe expression evaluator (no eval).`,
-      ca: `Calculadora d'escriptori amb Tkinter i un avaluador d'expressions segur (sense eval).`,
-      es: `Calculadora de escritorio con Tkinter y un evaluador seguro de expresiones (sin eval).`,
+      en: `Calculate arithmetic expressions with operator precedence in a desktop interface. Uses an AST parser instead of eval and handles invalid input and division by zero.`,
+      ca: `Calcula expressions aritmètiques amb precedència d'operadors en una interfície d'escriptori. Utilitza un parser AST en lloc d'eval i gestiona entrades invàlides i divisions per zero.`,
+      es: `Calcula expresiones aritméticas con precedencia de operadores en una interfaz de escritorio. Usa un parser AST en lugar de eval y gestiona entradas inválidas y divisiones por cero.`,
     },
     tags: [`Python`, `Tkinter`, `pytest`],
   },
   {
     name: `Number Guessing Game`,
     repo: `Number-Guessing-Game-CLI`,
-    year: `2025`,
     desc: {
-      en: `Terminal number guessing game with difficulty levels, hints and a high score.`,
-      ca: `Joc d'endevinar números al terminal amb nivells de dificultat, pistes i rècord.`,
-      es: `Juego de adivinar números en la terminal con niveles de dificultad, pistas y récord.`,
+      en: `Guess a number in the terminal using difficulty levels, hints and higher-or-lower feedback. Saves a high score for each difficulty.`,
+      ca: `Endevina un número al terminal amb nivells de dificultat, pistes i indicacions de més gran o més petit. Desa un rècord per dificultat.`,
+      es: `Adivina un número en el terminal con niveles de dificultad, pistas e indicaciones de mayor o menor. Guarda un récord por dificultad.`,
     },
     tags: [`C++`, `CLI`],
   },
