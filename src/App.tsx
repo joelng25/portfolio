@@ -4,14 +4,14 @@ import { Contact } from './components/Contact'
 import { OpenSource } from './components/OpenSource'
 import { ArrowUpRight, Download, Github, Linkedin, Moon, Sun, Volume2, VolumeX } from './components/icons'
 import { ScrambleText as S } from './components/ScrambleText'
-import { copy, GITHUB, LANGS, LINKEDIN, projects, stack, type Lang } from './content'
+import { copy, GITHUB, LANGS, LINKEDIN, projects, resolveLanguage, stack, type Lang } from './content'
 import { playClick, setSoundEnabled } from './sound'
 import { readPreference, writePreference } from './preferences'
 
 type Theme = 'dark' | 'light'
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('en')
+  const [lang, setLang] = useState<Lang>(() => resolveLanguage(readPreference('lang')))
   const [theme, setTheme] = useState<Theme>('dark')
   const [sound, setSound] = useState(true)
   const [now, setNow] = useState<Date | null>(null)
@@ -23,8 +23,6 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const stored = readPreference('lang') as Lang | null
-    if (stored && LANGS.includes(stored)) setLang(stored)
     const t: Theme = readPreference('theme') === 'light' ? 'light' : 'dark'
     setTheme(t)
     document.documentElement.dataset.theme = t
@@ -35,6 +33,15 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
+    const localized = copy[lang]
+    document.title = localized.pageTitle
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(selector)?.setAttribute('content', localized.metaDescription)
+    }
+    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      document.querySelector(selector)?.setAttribute('content', localized.pageTitle)
+    }
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', { ca: 'ca_ES', en: 'en_GB', es: 'es_ES' }[lang])
   }, [lang])
 
   useEffect(() => {

@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { copy, LANGS, projects, GITHUB } from '../src/content.ts'
+import { copy, LANGS, projects, GITHUB, resolveLanguage } from '../src/content.ts'
+
+test('Catalan is the default and only supported stored languages are accepted', () => {
+  for (const value of [null, '', 'fr', 'CA', '<script>']) assert.equal(resolveLanguage(value), 'ca')
+  for (const lang of LANGS) assert.equal(resolveLanguage(lang), lang)
+})
 
 test('every project has distinct source, technologies and translated descriptions', () => {
   assert.equal(new Set(projects.map((project) => project.repo)).size, projects.length)

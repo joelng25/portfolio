@@ -1,6 +1,10 @@
 export type Lang = 'en' | 'ca' | 'es'
 
 export const LANGS: Lang[] = ['en', 'ca', 'es']
+export const DEFAULT_LANG: Lang = 'ca'
+export function resolveLanguage(value: string | null): Lang {
+  return LANGS.find((lang) => lang === value) ?? DEFAULT_LANG
+}
 export const GITHUB = 'https://github.com/joelng25'
 export const LINKEDIN = 'https://www.linkedin.com/in/joel-novio'
 
@@ -10,6 +14,8 @@ export type Copy = Record<
   | 'openSource'
   | 'prStatus'
   | 'verifiedOn'
+  | 'pageTitle'
+  | 'metaDescription'
   | 'cv'
   | 'statement'
   | 'findOutMore'
@@ -47,6 +53,8 @@ export const copy: Record<Lang, Copy> = {
     openSource: `Open source`,
     prStatus: `PR status`,
     verifiedOn: `Status verified on`,
+    pageTitle: `Joel Novio Garcia — Computer Engineering · FIB–UPC`,
+    metaDescription: `Fourth-year FIB–UPC Computer Engineering student, Software Engineering specialisation. Seeking a technical internship: 20–25 hours/week in Barcelona or Badalona.`,
     cv: `Download CV`,
     statement: `Fourth-year Computer Engineering student at FIB–UPC, specialising in Software Engineering. Seeking a technical internship: 20–25 hours/week in Barcelona or Badalona.`,
     findOutMore: `Find out more`,
@@ -61,7 +69,7 @@ export const copy: Record<Lang, Copy> = {
     light: `light`,
     dark: `dark`,
     about: `About`,
-    aboutText: `I'm Joel, a fourth-year Computer Engineering student at FIB–UPC, specialising in Software Engineering. I contribute to Material UI and WinUtil and have published a Chrome extension. My projects include web interfaces, APIs, browser extensions and desktop and command-line tools, using React, TypeScript, C++ and Python. I am open to different technical roles where I can contribute and keep learning.`,
+    aboutText: `I'm Joel, a fourth-year Computer Engineering student at FIB–UPC, specialising in Software Engineering. I have contributed to Material UI and published a Chrome extension. My projects include web interfaces, APIs, browser extensions and desktop and command-line tools, using React, TypeScript, C++ and Python. I am open to different technical roles where I can contribute and keep learning.`,
     contact: `Contact`,
     basedIn: `Barcelona / Badalona`,
     role: `Computer Engineering · FIB–UPC`,
@@ -72,6 +80,8 @@ export const copy: Record<Lang, Copy> = {
     openSource: `Open source`,
     prStatus: `Estat de la PR`,
     verifiedOn: `Estat verificat el`,
+    pageTitle: `Joel Novio Garcia — Enginyeria Informàtica · FIB–UPC`,
+    metaDescription: `Estudiant de 4t d’Enginyeria Informàtica a la FIB–UPC, menció Enginyeria del Software. Busco pràctiques tècniques: 20–25 h/setmana a Barcelona o Badalona.`,
     cv: `Descarrega el CV`,
     statement: `Estudiant de 4t d’Enginyeria Informàtica a la FIB–UPC, menció Enginyeria del Software. Busco pràctiques tècniques: 20–25 h/setmana a Barcelona o Badalona.`,
     findOutMore: `Descobreix més`,
@@ -86,7 +96,7 @@ export const copy: Record<Lang, Copy> = {
     light: `clar`,
     dark: `fosc`,
     about: `Sobre mi`,
-    aboutText: `Sóc en Joel, estudiant de 4t d’Enginyeria Informàtica a la FIB–UPC, menció Enginyeria del Software. Contribueixo a Material UI i WinUtil i he publicat una extensió de Chrome. Els meus projectes inclouen interfícies web, API, extensions de navegador i eines d’escriptori i terminal amb React, TypeScript, C++ i Python. Estic obert a diferents rols tècnics on pugui aportar i continuar aprenent.`,
+    aboutText: `Sóc en Joel, estudiant de 4t d’Enginyeria Informàtica a la FIB–UPC, menció Enginyeria del Software. He contribuït a Material UI i he publicat una extensió de Chrome. Els meus projectes inclouen interfícies web, API, extensions de navegador i eines d’escriptori i terminal amb React, TypeScript, C++ i Python. Estic obert a diferents rols tècnics on pugui aportar i continuar aprenent.`,
     contact: `Contacte`,
     basedIn: `Barcelona / Badalona`,
     role: `Enginyeria Informàtica · FIB–UPC`,
@@ -97,6 +107,8 @@ export const copy: Record<Lang, Copy> = {
     openSource: `Open source`,
     prStatus: `Estado de la PR`,
     verifiedOn: `Estado verificado el`,
+    pageTitle: `Joel Novio Garcia — Ingeniería Informática · FIB–UPC`,
+    metaDescription: `Estudiante de 4.º de Ingeniería Informática en la FIB–UPC, mención Ingeniería del Software. Busco prácticas técnicas: 20–25 h/semana en Barcelona o Badalona.`,
     cv: `Descargar CV`,
     statement: `Estudiante de 4.º de Ingeniería Informática en la FIB–UPC, mención Ingeniería del Software. Busco prácticas técnicas: 20–25 h/semana en Barcelona o Badalona.`,
     findOutMore: `Descubre más`,
@@ -111,7 +123,7 @@ export const copy: Record<Lang, Copy> = {
     light: `claro`,
     dark: `oscuro`,
     about: `Sobre mí`,
-    aboutText: `Soy Joel, estudiante de 4.º de Ingeniería Informática en la FIB–UPC, mención Ingeniería del Software. Contribuyo a Material UI y WinUtil y he publicado una extensión de Chrome. Mis proyectos incluyen interfaces web, API, extensiones de navegador y herramientas de escritorio y terminal con React, TypeScript, C++ y Python. Estoy abierto a distintos roles técnicos donde pueda aportar y seguir aprendiendo.`,
+    aboutText: `Soy Joel, estudiante de 4.º de Ingeniería Informática en la FIB–UPC, mención Ingeniería del Software. He contribuido a Material UI y he publicado una extensión de Chrome. Mis proyectos incluyen interfaces web, API, extensiones de navegador y herramientas de escritorio y terminal con React, TypeScript, C++ y Python. Estoy abierto a distintos roles técnicos donde pueda aportar y seguir aprendiendo.`,
     contact: `Contacto`,
     basedIn: `Barcelona / Badalona`,
     role: `Ingeniería Informática · FIB–UPC`,
