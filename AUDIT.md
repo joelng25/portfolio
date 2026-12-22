@@ -1,5 +1,9 @@
 # Auditoria del portfolio — 22/12/2026
 
+**Seguiment de contingut:** la secció final «Branca feat/portfolio-content» actualitza
+les evidències i els pendents de la revisió inicial. El català és ara el valor per
+defecte, Aprueba-DBD ja té fitxa i demo i la PR de Material UI està verificada.
+
 Objectiu vigent: pràctiques en qualsevol rol tècnic, 20–25 h/setmana,
 Barcelona/Badalona. Perfil de 4t de FIB–UPC, menció Enginyeria del Software.
 L'auditoria inicial es va redactar amb l'objectiu frontend anterior; aquesta
@@ -202,3 +206,103 @@ no s'han afegit manifests aliens a l'objectiu del portfolio.
 - Provar lector de pantalla real, zoom 200/400%, dispositius físics i Safari/Firefox; axe i captures de Chromium no certifiquen tota l'accessibilitat.
 - Valorar prerenderitzat per indexar tots els textos de la SPA i CSP en una revisió específica; no són necessaris per a aquestes correccions petites.
 - Els informes i pedaços de `outputs/` són artefactes locals ignorats per Git, tal com es documenta al README.
+
+## Branca feat/portfolio-content — 22/12/2026
+
+Base: `57a63f3`, els sis commits de `chore/portfolio-review`, sense canvis previs.
+S'ha llegit aquesta auditoria abans dels canvis. No s'ha fet push ni desplegament.
+Els apartats anteriors descriuen la revisió inicial; aquesta secció és el seguiment vigent.
+
+### Open source: verificació pública i atribució
+
+S'ha consultat l'API REST **pública i sense credencials** de GitHub, no només una
+cerca de text o el perfil. Consulta per autor i repositori amb `per_page=100`;
+`incomplete_results=false`. Les dades del web són una instantània estàtica i
+mostren la data de comprovació, sense peticions GitHub en temps d'execució.
+
+| Repositori             | Autor    | PR / títol exacte                                                                                                     | Estat verificat        | Resum                                                                                          |
+| ---------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------- |
+| mui/material-ui        | joelng25 | [#49604 — [examples] Add Next.js App Router + Tailwind CSS v4 example](https://github.com/mui/material-ui/pull/49604) | **merged**, 03/11/2026 | Exemple d'integració amb App Router, Tailwind v4 i capes CSS; enllaços des de la documentació. |
+| ChrisTitusTech/winutil | —        | **TODO: PR pendent de verificar, no publicada**                                                                       | —                      | Només s'enllaça el repositori real amb una descripció neutral.                                 |
+
+Fonts reproduïbles:
+
+- `GET https://api.github.com/search/issues?q=is:pr+author:joelng25+repo:mui/material-ui&per_page=100`: un resultat.
+- `GET https://api.github.com/repos/mui/material-ui/pulls/49604`: `user.login=joelng25`, `base.repo.full_name=mui/material-ui`, `merged=true`, `merged_at=2026-11-03T10:23:57Z`.
+- `GET https://api.github.com/search/issues?q=is:pr+author:joelng25+repo:ChrisTitusTech/winutil&per_page=100`: zero resultats públics.
+- `GET https://api.github.com/repos/ChrisTitusTech/winutil`: confirma el repositori canònic, sense redirecció a un altre nom.
+- Cerca global `is:pr author:joelng25`, pàgines 1 i 2: recorregudes les 137 PR retornades. Cap PR amb repositori WinUtil. Una cerca global amb `winutil` només troba una PR antiga del portfolio a Task-Tracker; no és una contribució a WinUtil i no es publica com a tal.
+
+**TODO WinUtil:** Joel ha indicat que hi ha contribuït, però no s'ha pogut verificar
+una PR pública d'aquest usuari. Cal l'URL exacta o confirmar un altre compte/repositori;
+la cerca no prova absència de contribucions per altres vies. No s'ha inventat cap PR
+ni cap estat. Estructura pendent només en aquest document:
+`{ title: PENDENT, url: PENDENT, status: PENDENT, summary: PENDENT }`.
+WinUtil manté una targeta de repositori al web amb llista de PR buida i sense
+missatges de mostra. Sobre mi només esmenta la contribució verificada a Material UI.
+
+Les respostes originals són a `outputs/content/mui-search.json`, `mui-49604.json`,
+`winutil-search.json`, `winutil-repo.json`, `all-pr-search*.json` i `winutil-global-search.json`.
+Per actualitzar-les cal repetir les consultes; mai deduir merged a partir de closed.
+
+### Projectes contrastats amb els repositoris reals
+
+S'han llegit els README dels vuit repositoris amb
+`GET /repos/joelng25/{repo}/readme`, seguint la branca per defecte retornada per GitHub.
+Textos CA/EN/ES centrats en el problema resolt, sense xifres d'usuaris, impacte o cobertura.
+Es conserva la selecció anterior i s'hi incorpora Aprueba-DBD; no es limita a frontend.
+
+| Projecte                       | Evidència aplicada                                                                                                                                                                                                                                                                                                                 | Demo / distribució                                                                                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pulso Ciudadano                | Resultats públics agregats, mapa, compte verificat per votar. `package.json` i `src/*.jsx` confirmen **JavaScript**, no TypeScript; Supabase/PostgreSQL segons README. No es presenta com elecció oficial.                                                                                                                         | https://pulso-ciudadano-green.vercel.app                                                                                                              |
+| Task Tracker                   | Tauler de tasques amb API C++, persistència JSON, tests, Docker i CI segons README.                                                                                                                                                                                                                                                | https://task-tracker-web-4uqz.onrender.com                                                                                                            |
+| Lingua Check                   | Revisió ortogràfica/gramatical mentre s'escriu i controls per web amb LanguageTool. No s'afirma processament local: el README explica que s'envia text a l'API.                                                                                                                                                                    | TODO demo/vídeo o botiga verificada                                                                                                                   |
+| YouTube Remaining Time (Speed) | Nom exacte i ajust de temps transcorregut, total i restant a la velocitat. README i botiga amb l'ID indicat per Joel coincideixen.                                                                                                                                                                                                 | [Chrome Web Store](https://chromewebstore.google.com/detail/youtube-remaining-time-sp/aeiiffihjecajlabfllkkoenldfnamha), HTTP 200; no és una demo web |
+| Aprueba-DBD                    | Fork explícit de **HugoNienhausen/Aprueba-DBD**, amb enllaç a l'original. Repàs amb tests per tema, progrés al navegador, validació i actualitzacions que preserven historial segons README. Manifest confirma React/TS/Vite, sql.js; scripts Python al README. `bootstrap.ts` confirma ús de sql.js; no s'afirma un servidor SQL. | https://aprueba-dbd-nine.vercel.app, homepage retornat per l'API del fork                                                                             |
+| Task Tracker CLI               | Gestió de tasques des del terminal, estat, persistència JSON i GoogleTest.                                                                                                                                                                                                                                                         | Release existent; TODO demo/vídeo                                                                                                                     |
+| Basic Calculator               | Interfície Tkinter, precedència, parser AST en lloc d'eval i gestió d'errors. No es presenta com experiència especialitzada en ciberseguretat.                                                                                                                                                                                     | TODO demo/vídeo                                                                                                                                       |
+| Number Guessing Game           | Joc de terminal amb dificultat, pistes i rècord per dificultat segons README.                                                                                                                                                                                                                                                      | TODO demo/vídeo                                                                                                                                       |
+
+Tots tenen codi i tecnologies. No s'han creat demos fictícies per als projectes que
+no en tenen. S'han retirat els anys de les fitxes perquè la data d'inici del projecte
+no estava contrastada; `created_at` d'un repositori no acredita quan es va crear el projecte.
+**TODO:** confirmar dates si es volen tornar a publicar.
+
+Aprueba-DBD: [API del fork](https://api.github.com/repos/joelng25/Aprueba-DBD),
+[README](https://github.com/joelng25/Aprueba-DBD/blob/main/README.md).
+YouTube: [API del repo](https://api.github.com/repos/joelng25/youtube-remaining-time-speed).
+Les còpies consultades són a `outputs/content/*-readme.md` i els manifests associats.
+
+Les tres demos web responen **HTTP 200 i renderitzen contingut** en Chromium.
+La lectura ha bloquejat tota petició que no fos GET/HEAD; no s'ha votat, iniciat sessió,
+ni modificat cap tasca. Això no equival a certificar tots els fluxos funcionals.
+Evidència i script: `outputs/content/demo-check.json` i `verify-demos.cjs`.
+L'extensió no s'ha instal·lat al navegador de l'usuari.
+
+### Idiomes i perfil
+
+- Català per defecte tant al primer render com a `<html lang="ca">` i metadades estàtiques.
+- Selector accessible CA/EN/ES existent preservat: nom que inclou el text visible, `aria-pressed`, `lang` propi i focus visible.
+- Preferència inicial validada amb una llista de llengües admeses. Valor absent/invàlid o localStorage bloquejat dona català. Lectura/escriptura sempre amb try/catch.
+- La selecció persisteix en recarregar. `html.lang`, títol, description, OG/Twitter i og:locale s'actualitzen en canviar idioma.
+- Hero i Sobre mi continuen oberts a diferents rols tècnics: 4t, FIB–UPC, menció Enginyeria del Software, 20–25 h/setmana a Barcelona/Badalona. No s'ha atribuït experiència no contrastada en seguretat, dades, QA, DevOps o suport.
+- Cap TODO ni dada de mostra publicada. Les dades personals pendents de la revisió anterior continuen només a AUDIT.md.
+
+### Verificació d'aquesta branca
+
+- `npm run lint`, `npm run format:check`, `npm test` i `npm run build`: passen. **6/6 tests**, incloent llengües invàlides, storage bloquejat i el contracte de les PR publicades.
+- Build: JS 255,06 kB (gzip 80,52 kB), CSS 21,25 kB (gzip 5,15 kB). Cap dependència nova ni canvi al lockfile.
+- Chromium + axe: **24 casos**, 320/390/768/1280 px × CA/EN/ES × clar/fosc. Cap violació WCAG A/AA detectada ni overflow. La primera passada va detectar l'enllaç llarg a l'original d'Aprueba-DBD en tauleta; corregit amb text curt i nom accessible que identifica el projecte.
+- També es comproven català inicial, persistència després de reload, metadades, ID únics, PR i enllaç correctes, absència de TODO al web, teclat, contacte, storage bloquejat i reduced-motion sense bucles idle.
+- Script i resultats: `outputs/content/review-smoke.cjs`, `browser-review.json` i `review-*.png`. Es mantenen les limitacions de lector de pantalla real i altres motors de navegador de la revisió anterior.
+- Lighthouse 13.9.1, Chromium 161, mòbil amb configuració per defecte sobre el build local: **100 rendiment / 100 accessibilitat / 100 bones pràctiques / 100 SEO**. FCP/LCP 1,4 s, TBT 50 ms, CLS 0. Informes finals: `outputs/content/lighthouse-mobile-isolated.report.html` i `.json`.
+- La primera passada amb una altra comprovació Chromium activa va donar 82/100/100/100, TBT 730 ms; es conserva a `lighthouse-mobile.report.*`. La repetició aïllada evita aquella càrrega simultània; els resultats locals no són una garantia de puntuació en qualsevol dispositiu o desplegament.
+- Cap canvi de configuració de Lighthouse, contingut amagat ni dependència afegida per obtenir la puntuació. La categoria experimental agentic-browsing continua a 50, com a la base, i no forma part de les quatre categories sol·licitades.
+
+### Pendents actuals
+
+- **WinUtil:** URL d'una PR pròpia verificable o confirmar el compte que es va utilitzar. És l'única secció sense PR publicable.
+- Demos/vídeos absents de Lingua Check, Task Tracker CLI, Basic Calculator i Number Guessing Game; vídeo opcional de l'extensió. No es publiquen TODO al web.
+- Confirmar data d'inici de pràctiques, modalitat i conveni; revisar CV i LinkedIn. Dates d'inici dels projectes, si es volen mostrar.
+- La fitxa d'Aprueba-DBD descriu el fork segons el seu README i atribueix la base a HugoNienhausen; abans d'afegir afirmacions més detallades d'autoria caldria contrastar cada canvi concret amb el seu historial.
+- No s'han verificat tots els fluxos d'escriptura de les demos, ni instal·lat l'extensió, ni provat lector de pantalla real o motors diferents de Chromium. No hi ha CI remota ni desplegament d'aquests canvis.

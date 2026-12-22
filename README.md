@@ -6,7 +6,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)](https://portfolio-joelng25s-projects.vercel.app)
 
-Personal portfolio. I'm a fourth-year Computer Engineering student at FIB–UPC, specialising in Software Engineering. I contribute to Material UI and WinUtil and have published a Chrome extension. I'm seeking a technical internship (20–25 hours/week) in Barcelona or Badalona, and am open to different technical roles.
+Personal portfolio. I'm a fourth-year Computer Engineering student at FIB–UPC, specialising in Software Engineering. I have contributed to Material UI and published a Chrome extension. I'm seeking a technical internship (20–25 hours/week) in Barcelona or Badalona, and am open to different technical roles.
 
 **Live site:** https://portfolio-joelng25s-projects.vercel.app
 
@@ -20,8 +20,8 @@ Personal portfolio. I'm a fourth-year Computer Engineering student at FIB–UPC,
 
 ## Features
 
-- Single page with hero, selected work, about and contact sections
-- Three languages: English, Catalan and Spanish (saved in `localStorage`)
+- Single page with hero, selected work, open source, about and contact sections
+- Three languages: Catalan by default, English and Spanish (saved safely in `localStorage`; blocked storage is supported)
 - Dark theme by default, with a light theme toggle
 - Optional click sounds (Web Audio), with a toggle
 - Animated ASCII name and text scramble effects on hover (disabled with `prefers-reduced-motion`); static footer artwork
@@ -32,15 +32,24 @@ Personal portfolio. I'm a fourth-year Computer Engineering student at FIB–UPC,
 
 ## Projects shown
 
-| Project                | Stack                                      | Links                                                                                                                                     |
-| ---------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Pulso Ciudadano        | React, TypeScript, Vercel                  | [code](https://github.com/joelng25/pulso-ciudadano) · [demo](https://pulso-ciudadano-green.vercel.app)                                    |
-| Task Tracker           | C++, React, TypeScript, Docker             | [code](https://github.com/joelng25/Task-Tracker) · [demo](https://task-tracker-web-4uqz.onrender.com)                                     |
-| Lingua Check           | TypeScript, Chrome Extension, LanguageTool | [code](https://github.com/joelng25/lingua-check)                                                                                          |
-| YouTube Remaining Time | JavaScript, Chrome Extension               | [code](https://github.com/joelng25/youtube-remaining-time-speed)                                                                          |
-| Task Tracker CLI       | C++, GoogleTest, Make                      | [code](https://github.com/joelng25/Task-Tracker-CLI) · [release v2.2.0](https://github.com/joelng25/Task-Tracker-CLI/releases/tag/v2.2.0) |
-| Basic Calculator       | Python, Tkinter, pytest                    | [code](https://github.com/joelng25/basic-calculator)                                                                                      |
-| Number Guessing Game   | C++, CLI                                   | [code](https://github.com/joelng25/Number-Guessing-Game-CLI)                                                                              |
+| Project                        | Stack                                       | Links                                                                                                                                                                                      |
+| ------------------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Pulso Ciudadano                | React, JavaScript, Supabase, PostgreSQL     | [code](https://github.com/joelng25/pulso-ciudadano) / [demo](https://pulso-ciudadano-green.vercel.app)                                                                                     |
+| Task Tracker                   | C++, React, TypeScript, Docker              | [code](https://github.com/joelng25/Task-Tracker) / [demo](https://task-tracker-web-4uqz.onrender.com)                                                                                      |
+| Lingua Check                   | TypeScript, Chrome Extensions, LanguageTool | [code](https://github.com/joelng25/lingua-check)                                                                                                                                           |
+| YouTube Remaining Time (Speed) | JavaScript, Chrome Extensions               | [code](https://github.com/joelng25/youtube-remaining-time-speed) / [Chrome Web Store](https://chromewebstore.google.com/detail/youtube-remaining-time-sp/aeiiffihjecajlabfllkkoenldfnamha) |
+| Aprueba-DBD                    | React, TypeScript, Vite, sql.js, Python     | [fork](https://github.com/joelng25/Aprueba-DBD) / [demo](https://aprueba-dbd-nine.vercel.app) / [original by HugoNienhausen](https://github.com/HugoNienhausen/Aprueba-DBD)                |
+| Task Tracker CLI               | C++, GoogleTest, Make                       | [code](https://github.com/joelng25/Task-Tracker-CLI) / [release](https://github.com/joelng25/Task-Tracker-CLI/releases/tag/v2.2.0)                                                         |
+| Basic Calculator               | Python, Tkinter, pytest                     | [code](https://github.com/joelng25/basic-calculator)                                                                                                                                       |
+| Number Guessing Game           | C++, CLI                                    | [code](https://github.com/joelng25/Number-Guessing-Game-CLI)                                                                                                                               |
+
+## Open source
+
+PR titles, authorship, status and summaries are a verified static snapshot in
+`src/openSource.ts`, not live GitHub requests from visitors. The section currently
+links the verified Material UI PR and the WinUtil repository; no unverified WinUtil
+PR is published. See AUDIT.md for evidence and pending information. Update the
+snapshot date only after checking GitHub's public API again.
 
 ## Stack
 
@@ -95,7 +104,7 @@ npm run dev
 | `npm run format:check` | Check formatting with Prettier                                            |
 | `npm test`             | Run content and optional-storage regression tests with Node's test runner |
 
-All texts and project data live in `src/content.ts`.
+Interface texts and project data live in `src/content.ts`; open-source contributions live in `src/openSource.ts`. Language changes also update the document language, title and description metadata. Static HTML metadata defaults to Catalan.
 
 See [AUDIT.md](AUDIT.md) for the review, proposed project selection, verified results and remaining information to confirm. Local review artifacts and exported commits are kept in the ignored `outputs/` directory.
 
