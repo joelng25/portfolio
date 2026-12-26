@@ -162,6 +162,10 @@ export const projects: Project[] = [
       es: `Detecta errores de ortografía y gramática mientras escribes en la web, con sugerencias de la API de LanguageTool y controles por sitio.`,
     },
     tags: [`TypeScript`, `Chrome Extension`, `LanguageTool`],
+    extra: {
+      label: `Chrome Web Store`,
+      href: `https://chromewebstore.google.com/detail/ilnfihdofkglcdhehhkffafmamjebjoa`,
+    },
   },
   {
     name: `YouTube Remaining Time (Speed)`,
