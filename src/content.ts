@@ -157,11 +157,11 @@ export const projects: Project[] = [
     name: `Lingua Check`,
     repo: `lingua-check`,
     desc: {
-      en: `Find spelling and grammar errors while typing on websites, with inline suggestions from the LanguageTool API and per-site controls.`,
-      ca: `Detecta errors d'ortografia i gramàtica mentre escrius als webs, amb suggeriments de l'API de LanguageTool i controls per lloc web.`,
-      es: `Detecta errores de ortografía y gramática mientras escribes en la web, con sugerencias de la API de LanguageTool y controles por sitio.`,
+      en: `Local spelling checks in Catalan, Spanish and US English while typing on websites, with inline suggestions and per-site controls. Checked text stays in the browser.`,
+      ca: `Correcció ortogràfica local en català, castellà i anglès mentre escrius als webs, amb suggeriments i controls per lloc web. El text no surt del navegador.`,
+      es: `Corrección ortográfica local en catalán, español e inglés mientras escribes en la web, con sugerencias y controles por sitio. El texto no sale del navegador.`,
     },
-    tags: [`TypeScript`, `Chrome Extension`, `LanguageTool`],
+    tags: [`TypeScript`, `Chrome Extension`, `Typo.js`],
     extra: {
       label: `Chrome Web Store`,
       href: `https://chromewebstore.google.com/detail/ilnfihdofkglcdhehhkffafmamjebjoa`,
