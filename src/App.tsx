@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AsciiArt } from './components/AsciiArt'
+import { Blog } from './components/Blog'
 import { Contact } from './components/Contact'
 import { OpenSource } from './components/OpenSource'
 import { ArrowUpRight, Download, Github, Linkedin, Moon, Sun, Volume2, VolumeX } from './components/icons'
@@ -80,6 +81,11 @@ export default function App() {
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs uppercase tracking-widest">
         <span>Joel Novio Garcia</span>
         <div className="flex items-center gap-4">
+          <nav aria-label={d.blog}>
+            <a href="#blog" className="transition-colors hover:text-primary">
+              {d.blog}
+            </a>
+          </nav>
           <div className="flex items-center gap-1">
             <button
               onClick={toggleTheme}
@@ -144,6 +150,11 @@ export default function App() {
           <div className="grid gap-10 text-xs uppercase tracking-widest md:grid-cols-3">
             <span className="text-muted-foreground">{d.findOutMore}</span>
             <ul className="space-y-1.5">
+              <li>
+                <a href="#blog" className="transition-colors hover:text-primary">
+                  {d.blog}
+                </a>
+              </li>
               <li>
                 <a href="#open-source" className="transition-colors hover:text-primary">
                   {d.openSource}
@@ -249,6 +260,8 @@ export default function App() {
         </section>
 
         <OpenSource lang={lang} />
+
+        <Blog lang={lang} />
 
         <section className="grid gap-8 border-t border-border py-16 md:grid-cols-12 md:py-24">
           <h2 className="text-xs uppercase tracking-widest text-muted-foreground md:col-span-2">{d.about}</h2>

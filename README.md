@@ -20,7 +20,7 @@ Personal portfolio. I'm a fourth-year Computer Engineering student at FIB–UPC,
 
 ## Features
 
-- Single page with hero, selected work, open source, about and contact sections
+- Single page with hero, selected work, open source, blog, about and contact sections
 - Three languages: Catalan by default, English and Spanish (saved safely in `localStorage`; blocked storage is supported)
 - Dark theme by default, with a light theme toggle
 - Optional click sounds (Web Audio), with a toggle
@@ -105,6 +105,20 @@ npm run dev
 | `npm test`             | Run content and optional-storage regression tests with Node's test runner |
 
 Interface texts and project data live in `src/content.ts`; open-source contributions live in `src/openSource.ts`. Language changes also update the document language, title and description metadata. Static HTML metadata defaults to Catalan.
+
+## Blog drafts
+
+The header and hero link to `#blog`. `src/components/Blog.tsx` renders two short
+articles from `src/blog.ts` in Catalan, English and Spanish using the existing
+language selector. Each article has a stable anchor and a visible draft label.
+
+The drafts describe LinguaCheck's local 2.0.0 spelling engine and Task Tracker's
+React frontend, C++ REST API, Docker, GitHub Actions and Render configuration.
+They were checked against the separate local project READMEs and source files
+listed in `src/blog.ts`; this does not verify the currently deployed versions.
+The texts are complete in all three languages, with no pending placeholders.
+They explain the local checking worker and the API proxy configuration using
+details visible in the source, without attributing unverified personal experiences.
 
 See [AUDIT.md](AUDIT.md) for the review, proposed project selection, verified results and remaining information to confirm. Local review artifacts and exported commits are kept in the ignored `outputs/` directory.
 

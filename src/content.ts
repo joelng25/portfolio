@@ -12,6 +12,9 @@ export type Copy = Record<
   | 'skipToContent'
   | 'language'
   | 'openSource'
+  | 'blog'
+  | 'blogIntro'
+  | 'draft'
   | 'prStatus'
   | 'verifiedOn'
   | 'pageTitle'
@@ -51,6 +54,9 @@ export const copy: Record<Lang, Copy> = {
     skipToContent: `Skip to content`,
     language: `Language`,
     openSource: `Open source`,
+    blog: `Blog`,
+    blogIntro: `Short technical notes on how I built my projects.`,
+    draft: `Draft`,
     prStatus: `PR status`,
     verifiedOn: `Status verified on`,
     pageTitle: `Joel Novio Garcia — Computer Engineering · FIB–UPC`,
@@ -78,6 +84,9 @@ export const copy: Record<Lang, Copy> = {
     skipToContent: `Salta al contingut`,
     language: `Idioma`,
     openSource: `Open source`,
+    blog: `Blog`,
+    blogIntro: `Notes tècniques curtes sobre com he construït els meus projectes.`,
+    draft: `Esborrany`,
     prStatus: `Estat de la PR`,
     verifiedOn: `Estat verificat el`,
     pageTitle: `Joel Novio Garcia — Enginyeria Informàtica · FIB–UPC`,
@@ -105,6 +114,9 @@ export const copy: Record<Lang, Copy> = {
     skipToContent: `Saltar al contenido`,
     language: `Idioma`,
     openSource: `Open source`,
+    blog: `Blog`,
+    blogIntro: `Notas técnicas cortas sobre cómo he construido mis proyectos.`,
+    draft: `Borrador`,
     prStatus: `Estado de la PR`,
     verifiedOn: `Estado verificado el`,
     pageTitle: `Joel Novio Garcia — Ingeniería Informática · FIB–UPC`,
