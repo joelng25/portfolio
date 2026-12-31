@@ -147,9 +147,9 @@ export const projects: Project[] = [
     name: `Pulso Ciudadano`,
     repo: `pulso-ciudadano`,
     desc: {
-      en: `Explore an independent electoral opinion poll through public aggregate results and a map. Voting requires a verified account; this is not an official election.`,
-      ca: `Consulta un sondeig electoral independent amb resultats agregats públics i un mapa. Per votar cal un compte verificat; no és una elecció oficial.`,
-      es: `Consulta un sondeo electoral independiente con resultados agregados públicos y un mapa. Para votar hace falta una cuenta verificada; no es una elección oficial.`,
+      en: `Explore an independent electoral opinion poll through public aggregate results and a map. Voting requires a verified account. This is not an official election.`,
+      ca: `Consulta un sondeig electoral independent amb resultats agregats públics i un mapa. Per votar cal un compte verificat. No és una elecció oficial.`,
+      es: `Consulta un sondeo electoral independiente con resultados agregados públicos y un mapa. Para votar hace falta una cuenta verificada. No es una elección oficial.`,
     },
     tags: [`React`, `JavaScript`, `Supabase`, `PostgreSQL`, `Vercel`],
     demo: `https://pulso-ciudadano-green.vercel.app`,
